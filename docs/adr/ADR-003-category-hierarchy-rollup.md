@@ -217,9 +217,11 @@ A left join is used so that categories with no low-stock products remain in the 
 
 ### 6.7 Preserve unassigned products
 
-The `unassigned_products` CTE handles products whose `category_id` is `NULL`.
+The `unassigned_products` CTE handles products whose `category_id` is `NULL`
+or cannot be resolved in the `categories` table.
 
-These products are not included in the category hierarchy because they have no category relationship to traverse.
+These products are not included in the category hierarchy because they have no valid category relationship to traverse.
+This also includes products with a category ID that cannot be resolved in the categories table.
 
 Instead, they are aggregated into a separate row named:
 
