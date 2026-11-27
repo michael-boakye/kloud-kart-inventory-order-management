@@ -2,7 +2,7 @@
 
 ## 1. Background and problem
 
-The Monday customer-spending report attributes qualifying order values to customer records. During data-quality analysis, the investigation identified qualifying orders whose customer IDs did not exist in the customers table.
+The Monday customer-spending report attributes qualifying order values to customer records. During data-quality analysis, the investigation identified qualifying orders whose `customer_id` values did not exist in the customers table.
 
 If these orders were simply excluded, the report would show a lower total than the source qualifying-order population without explaining the difference. Assigning them to invented customers would introduce false information into the reporting system.
 

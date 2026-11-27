@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- STAGE 2: DATA INTEGRITY DIAGNOSIS
+-- STAGE 2: DATA QUALITY DIAGNOSIS
 -- Kloud Kart Inventory and Order Management
 -- ============================================================
 --

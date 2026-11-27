@@ -16,28 +16,28 @@
 
 \set ON_ERROR_STOP on
 
-\echo 'STAGE 1: LOAD AND LOOK'
+\echo 'STAGE 1: LOAD AND INSPECT'
 \ir stages/01_load_and_look.sql
 
-\echo 'STAGE 2: DIAGNOSE'
+\echo 'STAGE 2: DATA QUALITY DIAGNOSIS'
 \ir stages/02_diagnose.sql
 
-\echo 'STAGE 3: STOP THE OVERSELLING'
+\echo 'STAGE 3: ATOMIC STOCK RESERVATION'
 \ir stages/03_stop_overselling.sql
 
-\echo 'STAGE 4: BUILD THE MONDAY REPORT'
+\echo 'STAGE 4: MONDAY CUSTOMER SPENDING REPORT'
 \ir stages/04_monday_report.sql
 
-\echo 'STAGE 5: ROLL UP THE CATEGORY TREE'
+\echo 'STAGE 5: CATEGORY LOW-STOCK ROLLUP'
 \ir stages/05_category_rollup.sql
 
-\echo 'STAGE 6: MAKE IT FAST, AND PROVE IT'
+\echo 'STAGE 6: PERFORMANCE MEASUREMENT'
 \ir stages/06_performance.sql
 
-\echo 'STAGE 7: LEAVE THE TRAIL'
+\echo 'STAGE 7: INVENTORY AUDIT TRAIL'
 \ir stages/07_audit_trail.sql
 
-\echo 'STAGE 8: WRITE IT UP'
+\echo 'STAGE 8: DOCUMENTATION AND WRITE-UP'
 \ir stages/08_write_up.sql
 
-\echo 'ALL EIGHT PROJECT STAGES HAVE BEEN CALLED.'
+\echo 'ALL EIGHT PROJECT STAGES COMPLETED.'

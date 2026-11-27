@@ -1,6 +1,6 @@
 
 -- ============================================================
--- STAGE 8: WRITE IT UP
+-- STAGE 8: DOCUMENTATION AND WRITE-UP
 -- ============================================================
 --
 -- INPUT:
@@ -42,8 +42,7 @@
 --   - Supporting technical decisions.
 --
 -- NOTE:
---   This file is documentation only.
---   The actual write-up will be prepared after implementation
---   and verification of the solution.
+--   This file defines the final-documentation checklist.
+--   The implemented write-up is stored in the README and docs directory.
 --
 -- ============================================================

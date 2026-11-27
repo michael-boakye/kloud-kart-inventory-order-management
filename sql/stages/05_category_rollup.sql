@@ -1,6 +1,6 @@
 
 -- ============================================================
--- STAGE 5: RECURSIVE CATEGORY LOW-STOCK ROLL-UP
+-- STAGE 5: CATEGORY LOW-STOCK ROLLUP
 -- ============================================================
 --
 -- BUSINESS RULES:
@@ -11,7 +11,7 @@
 --   5. Cycles are broken logically at the lowest category ID.
 --   6. Original category and product records are not modified.
 --   7. Products without category assignments are reported
---      separately.
+--      separately. This includes unresolved category IDs.
 --
 -- IMPORTANT:
 --   The threshold of 5 is a proposed reporting assumption,
@@ -146,7 +146,7 @@ category_rollup AS (
                     'product_name', l.product_name,
                     'stock_quantity', l.stock_quantity
                 )
-                ORDER BY l.stock_quantity, l.product_name
+                ORDER BY l.stock_quantity, l.product_name, l.product_id
             ) FILTER (
                 WHERE l.product_id IS NOT NULL
             ),
@@ -191,18 +191,27 @@ unassigned_products AS (
                     'product_name', product_name,
                     'stock_quantity', stock_quantity
                 )
-                ORDER BY stock_quantity, product_name
+                ORDER BY stock_quantity, product_name, product_id
             ),
             '[]'::JSONB
         ) AS low_stock_products
 
     FROM low_stock_products
     WHERE category_id IS NULL
+       OR NOT EXISTS (
+           SELECT 1
+           FROM categories c
+           WHERE c.category_id = low_stock_products.category_id
+       )
 )
 
 -- Final report.
-SELECT * FROM category_rollup
+SELECT *
+FROM (
+    SELECT * FROM category_rollup
 
-UNION ALL
+    UNION ALL
 
-SELECT * FROM unassigned_products;
+    SELECT * FROM unassigned_products
+) AS report
+ORDER BY category_id NULLS LAST, category_name;

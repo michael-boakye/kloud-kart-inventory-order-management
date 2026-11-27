@@ -42,6 +42,8 @@ It includes:
 
 The report uses the statuses `complete`, `completed` and `shipped` as qualifying statuses. Pending, cancelled, canceled and refunded orders are excluded.
 
+Qualifying orders with missing order dates remain included in lifetime spending and order counts but are excluded from monthly spending and running monthly totals because they cannot be assigned to a reporting month. Consequently, lifetime figures may not equal the sum of the monthly figures. The number and value of affected qualifying orders have not yet been separately quantified.
+
 A separate view, `monday_report_unattributed_orders`, identifies qualifying orders whose customer records are missing, allowing the report to be reconciled against the source order data.
 
 ### 3. Recursive Category Low-Stock Rollup
@@ -55,6 +57,7 @@ The solution also:
 - Detects circular category relationships.
 - Breaks cycles logically for reporting without modifying the original category records.
 - Reports products without an assigned category separately.
+- Reports products with category IDs that cannot be resolved separately.
 - Separates negative, zero and other low-stock quantities.
 
 Category subtree totals overlap. They should not be added together across every category row. Root-category totals and the separate unassigned-products row provide the non-overlapping reporting view.
@@ -248,7 +251,8 @@ docker run -d `
   -e POSTGRES_PASSWORD="$env:POSTGRES_PASSWORD" `
   -p 127.0.0.1:5433:5432 `
   -v kloudkart_pgdata:/var/lib/postgresql `
-  postgres:18
+  postgres:18 `
+  -c max_connections=500
 ```
 
 This creates:
@@ -271,6 +275,11 @@ Expected output:
 ```
 
 **Important:** If a container or volume with these names already exists, inspect it before proceeding. Do not remove existing containers or volumes blindly.
+
+```powershell
+docker ps -a --filter "name=kloudkart-postgres"
+docker volume ls --filter "name=kloudkart_pgdata"
+```
 
 ### 5. Copy SQL scripts and source data into the container
 
@@ -396,6 +405,7 @@ The test creates its own temporary product fixtures and removes them after execu
 | Host port | `5433` |
 | Container port | `5432` |
 | Persistent volume | `kloudkart_pgdata` |
+| Session connection limit | `500` |
 
 The database password is configured locally and must never be committed to Git.
 
@@ -452,6 +462,7 @@ All four supplied tests passed:
 - In a 12-buyer race for five units, five purchases succeeded and five inventory movements were recorded.
 
 The 400-attempt test completed in approximately 6.47 seconds in the recorded environment.
+It completed in approximately 3.97 seconds during a later independent rerun. The difference is environment-dependent and does not change the pass result.
 
 See `evidence/04_concurrency_and_audit_validation.md`.
 
@@ -542,9 +553,9 @@ Important limitations include:
 | `docs/data_findings.md` | Source-data diagnosis and business implications |
 | `docs/client_memo.md` | Management-facing summary and recommendations |
 | `docs/performance_measurement.md` | Benchmark methodology and measured results |
-| `docs/improvement_beyond_brief.md` | Additional reconciliation improvement |
-| `docs/adr/` | Architecture decision records |
-| `evidence/` | Reproducible SQL checks and recorded validation evidence |
+| `docs/improvement_beyond_brief.md` | Unattributed-order reconciliation improvement |
+| `docs/adr/` | Architecture decisions and their validation |
+| `evidence/` | Reproducible SQL evidence and concurrency results |
 
 ## Project Scope
 

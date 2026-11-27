@@ -1,5 +1,5 @@
 ﻿-- ============================================================
--- STAGE 1: LOAD AND LOOK
+-- STAGE 1: LOAD AND INSPECT
 -- Kloud Kart Inventory and Order Management
 -- ============================================================
 --
