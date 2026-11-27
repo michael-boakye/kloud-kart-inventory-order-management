@@ -1,0 +1,2 @@
+﻿# Python dependency for the supplied PostgreSQL concurrency test
+psycopg2-binary>=2.9,<3

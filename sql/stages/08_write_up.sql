@@ -1,0 +1,49 @@
+
+-- ============================================================
+-- STAGE 8: WRITE IT UP
+-- ============================================================
+--
+-- INPUT:
+--   - Data diagnosis and findings from Stage 2.
+--   - Concurrency solution and decisions from Stage 3.
+--   - Monday report results from Stage 4.
+--   - Category rollup results from Stage 5.
+--   - Performance measurements from Stage 6.
+--   - Inventory audit trail from Stage 7.
+--   - The DE03 lab brief and submission templates.
+--
+-- WHAT THIS STAGE DOES:
+--   - Documents the data integrity problems discovered.
+--   - Explains the technical decisions made and alternatives rejected.
+--   - Presents evidence of correctness and performance.
+--   - Explains assumptions and remaining limitations.
+--   - Prepares a one-page business memo for Nana Adjei.
+--   - Documents one implemented improvement beyond the brief.
+--
+-- OUTPUT:
+--   - Data diagnosis document.
+--   - Architecture decision records.
+--   - Performance measurement report.
+--   - One-page client memo.
+--   - Improvement beyond the brief document.
+--
+-- ASSERTIONS BEFORE HANDING OVER:
+--   - Every reported finding is supported by evidence.
+--   - Every major technical decision has a justified alternative.
+--   - Performance claims are supported by recorded measurements.
+--   - Unverified assumptions and limitations are disclosed.
+--   - The memo uses clear business language without unnecessary jargon.
+--   - One improvement beyond the brief is implemented and justified.
+--
+-- EVIDENCE:
+--   - Completed submission documents.
+--   - SQL execution and test results.
+--   - Performance measurements.
+--   - Supporting technical decisions.
+--
+-- NOTE:
+--   This file is documentation only.
+--   The actual write-up will be prepared after implementation
+--   and verification of the solution.
+--
+-- ============================================================
